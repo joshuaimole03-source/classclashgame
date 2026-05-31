@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Love Challenge Game</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ff4d6d, #ff758f, #ff8fa3);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+}
+
+.container {
+    width: 90%;
+    max-width: 500px;
+    background: rgba(255,255,255,0.15);
+    backdrop-filter: blur(10px);
+    padding: 25px;
+    border-radius: 25px;
+    text-align: center;
+    color: white;
+    box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+}
+
+h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+}
+
+.challenge {
+    margin-top: 25px;
+    font-size: 24px;
+    min-height: 120px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 10px;
+}
+
+button {
+    background: white;
+    color: #ff3366;
+    border: none;
+    padding: 15px 25px;
+    font-size: 18px;
+    border-radius: 50px;
+    cursor: pointer;
+    margin-top: 20px;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+.hearts {
+    position: fixed;
+    top: -20px;
+    color: white;
+    animation: fall linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh);
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>❤️ Love Challenge ❤️</h1>
+    <p>Tap the button for a romantic or funny challenge!</p>
+
+    <div class="challenge" id="challengeBox">
+        Ready for fun? 😏
+    </div>
+
+    <button onclick="newChallenge()">New Challenge</button>
+</div>
+
+<script>
+const challenges = [
+    "Call your crush and say 'I miss you' 😂",
+    "Dance for 15 seconds like a chicken 🐔",
+    "Send a heart emoji to your favorite person ❤️",
+    "Say 'I love garri' in a romantic voice 😭",
+    "Act like a movie superstar for 20 seconds 🎬",
+    "Tell someone they owe you shawarma 🌯",
+    "Pretend to propose to your pillow 💍",
+    "Sing a love song loudly 🎤",
+    "Text your bestie: 'You are my sugar mummy/daddy' 😂",
+    "Do 10 funny jumps right now 🤣",
+    "Say the alphabet backwards if you can 😭",
+    "Snap a funny selfie 🤳",
+    "Tell your friend a fake celebrity story 😂",
+    "Pretend you won ₦1 million 💸",
+    "Say 'baby calm down' dramatically 😎",
+    "Do your best catwalk 💃",
+    "Talk like a robot for 30 seconds 🤖",
+    "Describe your crush using only food names 🍔",
+    "Act jealous for no reason 😭",
+    "Try to wink with both eyes 😂"
+];
+
+function newChallenge() {
+    const random = Math.floor(Math.random() * challenges.length);
+    document.getElementById('challengeBox').innerText = challenges[random];
+}
+
+function createHeart() {
+    const heart = document.createElement('div');
+    heart.classList.add('hearts');
+    heart.innerHTML = '❤️';
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+    heart.style.animationDuration = Math.random() * 3 + 2 + 's';
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+        heart.remove();
+    }, 5000);
+}
+
+setInterval(createHeart, 300);
+</script>
+
+</body>
+</html>
